@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마케팅2팀 운영안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --surface2: #eceae3;
+  --border: #d8d5cc;
+  --text: #111111;
+  --text2: #333333;
+  --text3: #555555;
+  --navy: #0f1e35;
+  --blue: #1752a0;
+  --blue2: #2589c0;
+  --green: #166a38;
+  --red: #b52b20;
+  --yellow: #c47d0a;
+  --accent: #1752a0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: 16px; line-height: 1.75; }
+
+/* ── 헤더 ── */
+.header {
+  border-bottom: 2px solid var(--navy);
+  padding: 16px 44px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; background: #f4f3ef; z-index: 100;
+}
+.hd-left { display: flex; align-items: center; gap: 14px; }
+.logo { width: 32px; height: 32px; background: var(--navy); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; }
+.hd-title { font-size: 15px; font-weight: 700; color: var(--navy); }
+.hd-sub { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #fff; border: none; padding: 7px 16px; border-radius: 6px; cursor: pointer; font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; transition: opacity .15s; }
+.btn:hover { opacity: .85; }
+
+/* ── 탭 ── */
+.nav { border-bottom: 2px solid var(--border); padding: 0 44px; background: var(--surface); display: flex; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.tab { padding: 12px 20px; font-size: 15px; font-weight: 500; color: var(--text3); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all .15s; }
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 700; }
+
+/* ── 메인 ── */
+.main { max-width: 920px; margin: 0 auto; padding: 48px 44px 120px; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── 히어로 ── */
+.hero { margin-bottom: 44px; padding-bottom: 36px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: end; }
+.hero h1 { font-size: 38px; font-weight: 900; line-height: 1.2; letter-spacing: -.03em; color: var(--navy); margin-bottom: 10px; }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero-sub { font-size: 15px; color: var(--text2); line-height: 1.7; max-width: 480px; }
+.chips { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.chip { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text3); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+/* ── 섹션 ── */
+.sec { margin-bottom: 44px; }
+.sec-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.sec-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); font-weight: 500; }
+.sec-ttl { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--text2); }
+.sec-ln { flex: 1; height: 1px; background: var(--border); }
+
+/* ── 공통 카드 ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 10px; }
+
+/* ── 알림 박스 ── */
+.box-warn { background: #fff8e6; border: 1.5px solid var(--yellow); border-radius: 8px; padding: 12px 18px; font-size: 15px; color: #7a4e00; font-weight: 600; margin-bottom: 14px; }
+.box-info { background: var(--navy); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
+.box-info p { font-size: 16px; font-weight: 700; color: var(--blue2); margin-bottom: 4px; }
+.box-info span { font-size: 14px; color: #8ab0d0; }
+.box-note { background: #fff; border: 1.5px solid var(--border); border-radius: 8px; padding: 16px 20px; margin-top: 14px; font-size: 14px; color: var(--text2); }
+.box-note strong { color: var(--navy); }
+.box-note li { margin-left: 16px; margin-bottom: 5px; line-height: 1.6; }
+.killquote { background: var(--navy); border-radius: 8px; padding: 16px 22px; text-align: center; font-size: 16px; font-weight: 700; font-style: italic; color: var(--blue2); margin-top: 12px; }
+
+/* ── 문제 카드 ── */
+.prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.prob { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 20px 22px; border-left: 4px solid var(--red); }
+.prob-n { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--red); font-weight: 500; margin-bottom: 5px; }
+.prob-t { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.pi { font-size: 15px; color: var(--text2); margin-bottom: 8px; padding-left: 14px; position: relative; line-height: 1.6; }
+.pi::before { content: '▸'; position: absolute; left: 0; color: var(--blue); font-size: 11px; top: 2px; }
+.ps { font-size: 13px; color: var(--red); font-weight: 600; background: #fde8e6; border-radius: 4px; padding: 3px 10px; margin-top: 3px; margin-left: 0; line-height: 1.5; display: block; }
+
+/* ── SKU 성과 ── */
+.sku-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.sku-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+.sku-hd { padding: 11px 16px; font-size: 14px; font-weight: 700; color: #fff; }
+.sku-hd.y { background: #c47d0a; }
+.sku-hd.b { background: var(--blue2); }
+.sku-hd.g { background: var(--green); }
+.sku-bd { padding: 16px; }
+.sr { margin-bottom: 12px; }
+.sl { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; font-family: 'DM Mono', monospace; }
+.sv { font-size: 17px; font-weight: 700; color: var(--navy); }
+.sdiv { height: 1px; background: var(--border); margin: 12px 0; }
+.siss { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.dn { font-size: 11px; color: var(--text3); margin-top: 10px; font-family: 'DM Mono', monospace; }
+
+/* ── KPI 카드 ── */
+.kpi-g { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 14px; }
+.kpi-c { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+.kpi-h { padding: 11px 14px; font-size: 14px; font-weight: 700; color: #fff; }
+.kpi-b { padding: 14px; }
+.kpi-bf { font-size: 14px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.kpi-ar { font-size: 16px; color: var(--border); margin: 5px 0; }
+.kpi-af { font-size: 20px; font-weight: 900; margin-bottom: 5px; }
+.kpi-nt { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+/* ── 방향 테이블 ── */
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; padding: 9px 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); border-bottom: 2px solid var(--navy); background: var(--surface2); }
+.tbl td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl tbody tr:hover td { background: var(--surface2); }
+.tbl .bef { color: var(--text3); }
+.tbl .aft { font-weight: 700; color: var(--navy); }
+.tbl .ar { color: var(--blue); font-size: 16px; font-weight: 700; }
+.badge { font-family: 'DM Mono', monospace; font-size: 11px; padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+.b-red { background: #fde8e6; color: var(--red); }
+.b-dim { background: var(--surface2); color: var(--text3); }
+
+/* ── 목표 체계 ── */
+.gtree { display: flex; flex-direction: column; gap: 0; }
+.grow { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: stretch; }
+.glabel { padding: 14px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; color: #fff; text-align: center; line-height: 1.4; display: flex; align-items: center; justify-content: center; }
+.gcont { background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; padding: 16px 20px; font-size: 15px; color: var(--text2); }
+.gcont strong { color: var(--navy); }
+.garrow { padding-left: 65px; margin: 5px 0; color: var(--blue); font-size: 18px; }
+
+/* ── 프레임워크 ── */
+.fw-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.fw-c { background: var(--navy); border-radius: 10px; overflow: hidden; }
+.fw-h { background: var(--blue); padding: 14px 16px; }
+.fw-n { font-family: 'DM Mono', monospace; font-size: 10px; color: rgba(255,255,255,.65); margin-bottom: 3px; }
+.fw-t { font-size: 16px; font-weight: 700; color: #fff; }
+.fw-s { font-size: 13px; color: rgba(255,255,255,.8); font-style: italic; margin-top: 2px; }
+.fw-bd { padding: 16px; }
+.fw-tag { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
+.fw-desc { font-size: 14px; color: #c8dff0; line-height: 1.75; margin-bottom: 12px; }
+.fw-desc li { margin-left: 14px; margin-bottom: 3px; }
+.fw-link { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 10px 14px; font-size: 14px; color: #fff; font-weight: 700; text-decoration: none; transition: all .15s; margin-top: 8px; }
+.fw-link:hover { background: rgba(255,255,255,.2); }
+.fw-ai { background: var(--blue); border-radius: 8px; padding: 14px 18px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #fff; }
+
+/* ── CTR/CVR ── */
+.imp { background: var(--navy); border-radius: 8px; padding: 14px 18px; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; line-height: 1.6; }
+.ctr-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ctr-c { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+.ctr-hd { padding: 14px 18px; font-size: 15px; font-weight: 700; color: #fff; }
+.ctr-bd { padding: 18px; }
+.slbl { font-size: 13px; font-weight: 700; display: inline-block; padding: 5px 12px; border-radius: 5px; margin-bottom: 10px; color: #fff; }
+.slbl.bl { background: var(--blue); }
+.slbl.gr { background: var(--green); }
+.sitems { font-size: 15px; color: var(--text2); line-height: 1.75; margin-bottom: 14px; }
+.sitems li { margin-left: 16px; margin-bottom: 3px; }
+.mbar { padding: 10px 16px; border-radius: 6px; font-size: 14px; font-weight: 700; color: #fff; margin-top: 12px; }
+.flow { background: var(--surface2); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 14px 18px; font-size: 15px; color: var(--text2); line-height: 1.85; margin-bottom: 12px; }
+.ins-bar { background: var(--navy); border-radius: 8px; padding: 14px 18px; margin-top: 14px; }
+.ins-bar a { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; }
+.ins-bar a:hover { text-decoration: underline; }
+.ins-bar .ins-sub { font-size: 13px; color: #8ab0d0; display: block; margin-top: 5px; }
+
+/* ── 팀원 R&R ── */
+.kpi-sec { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 18px 22px; margin-bottom: 16px; }
+.kpi-sec-t { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.kpi-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.kpi-tag { background: #e8f0fb; border: 1.5px solid #b0c8e8; border-radius: 6px; padding: 8px 18px; font-size: 14px; color: var(--blue); }
+.kpi-tag strong { font-weight: 700; }
+.mtbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mtbl th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); border-bottom: 2px solid var(--navy); background: var(--surface2); }
+.mtbl td { padding: 15px 16px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: top; }
+.mtbl tr:last-child td { border-bottom: none; }
+.mname { font-weight: 700; color: var(--navy); font-size: 16px; }
+.myr { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 1px; }
+.sku-tag { display: inline-block; background: #fff3cd; border: 1px solid #f0c060; border-radius: 4px; font-size: 11px; color: #7a4e00; padding: 2px 8px; font-family: 'DM Mono', monospace; font-weight: 700; }
+.grow-txt { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── 팀 운영 ── */
+.op-bar { background: var(--navy); border-radius: 8px; padding: 14px 20px; font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.mtg-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mtg { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 16px 18px; border-left: 5px solid; }
+.mtg-c { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; margin-bottom: 5px; }
+.mtg-t { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.mtg-d { font-size: 14px; color: var(--text2); line-height: 1.6; }
+.mtg-w { display: inline-block; font-size: 12px; background: var(--surface2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 10px; color: var(--text2); margin-top: 10px; font-family: 'DM Mono', monospace; font-weight: 600; }
+
+/* ── 로드맵 ── */
+.rm-g { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.rm-c { background: var(--navy); border-radius: 10px; overflow: hidden; }
+.rm-h { padding: 14px 16px; }
+.rm-p { font-family: 'DM Mono', monospace; font-size: 11px; color: rgba(255,255,255,.6); margin-bottom: 3px; }
+.rm-t { font-size: 16px; font-weight: 700; color: #fff; }
+.rm-bd { padding: 16px; }
+.ri { display: flex; gap: 8px; font-size: 15px; color: #c8dff0; margin-bottom: 8px; line-height: 1.55; }
+.ri .a { color: #fff; flex-shrink: 0; font-size: 11px; padding-top: 2px; font-weight: 700; }
+.ri.hl { color: #fff; font-weight: 700; }
+.ri.it { color: #a0c8e0; font-style: italic; }
+.fq { background: var(--navy); border-radius: 8px; padding: 18px 22px; text-align: center; font-size: 16px; font-weight: 700; font-style: italic; color: #fff; margin-top: 14px; }
+
+/* ── 개인과업 ── */
+.tsk-g { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tsk-c { background: var(--navy); border-radius: 10px; overflow: hidden; }
+.tsk-hd { padding: 16px 18px; }
+.tsk-t { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.tsk-s { font-size: 13px; color: rgba(255,255,255,.7); }
+.tsk-bd { padding: 16px 18px; }
+.ti { display: flex; gap: 8px; font-size: 15px; color: #c8dff0; margin-bottom: 9px; line-height: 1.55; }
+.ti .a { color: #fff; flex-shrink: 0; font-size: 11px; padding-top: 2px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="hd-left">
+    <div class="logo">M2</div>
+    <div>
+      <div class="hd-title">마케팅2팀 운영안</div>
+      <div class="hd-sub">우희강 · 2026.03</div>
+    </div>
+  </div>
+  <button class="btn" onclick="downloadHTML()">⬇ 다운로드</button>
+</div>
+
+<div class="nav">
+  <div class="tab active" onclick="showPage('problem',this)">현황 진단</div>
+  <div class="tab" onclick="showPage('direction',this)">해결 방향</div>
+  <div class="tab" onclick="showPage('goal',this)">목표 체계</div>
+  <div class="tab" onclick="showPage('framework',this)">3대 프레임워크</div>
+  <div class="tab" onclick="showPage('ctrcvr',this)">CTR / CVR</div>
+  <div class="tab" onclick="showPage('team',this)">팀 운영</div>
+  <div class="tab" onclick="showPage('roadmap',this)">로드맵</div>
+  <div class="tab" onclick="showPage('task',this)">개인 과업</div>
+</div>
+
+<div class="main">
+
+<!-- ① 현황 진단 -->
+<div class="page active" id="page-problem">
+  <div class="hero">
+    <div>
+      <h1>현재 구조 &<br><em>성과 진단</em></h1>
+      <div class="hero-sub">콘텐츠팀 → 마케팅2팀 전환 시점의 구조적 문제와 실제 성과 데이터 기반 현황.</div>
+    </div>
+    <div class="chips">
+      <div class="chip">데이터: 25.12~26.03</div>
+      <div class="chip">GA ROAS: 최근 3주 기준</div>
+      <div class="chip">콘텐츠팀 집행 소재 기준</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">01</div><div class="sec-ttl">현재 구조 문제</div><div class="sec-ln"></div></div>
+    <div class="prob-grid">
+      <div class="prob">
+        <div class="prob-n">01</div>
+        <div class="prob-t">데이터 공유는 있으나 해석·방향성 없음</div>
+        <div class="pi">A/B 테스트 시 근거 없이 진행<span class="ps">→ 가설 수립 기준 정립 必</span></div>
+        <div class="pi">테스트 완료 후 경과 공유 미비<span class="ps">→ 개선점 도출 및 다음 액션 플랜 연계 없음</span></div>
+        <div class="pi">성과 키워드·시즌별 핵심 소구점 체계 없음</div>
+      </div>
+      <div class="prob">
+        <div class="prob-n">02</div>
+        <div class="prob-t">소재 리프레시 미흡</div>
+        <div class="pi">신규 킬러 콘텐츠 발굴 미흡<span class="ps">→ 비슷한 포맷 지속 노출로 빈도 누적 가속화</span></div>
+        <div class="pi">빈도 상승 → CPC 상승(CTR 저하) → 무리한 노출 확장 → CPM 상승</div>
+        <div class="pi">후킹 베리에이션 시 방향성 부재<span class="ps">→ 동일 후킹 양산으로 리소스 낭비, 인사이트 도출 실패</span></div>
+      </div>
+      <div class="prob">
+        <div class="prob-n">03</div>
+        <div class="prob-t">테스트 구조 부재</div>
+        <div class="pi">테스트 목적과 지표가 연결되지 않음<span class="ps">→ A/B 변수 1개 분리 원칙 없이 여러 요소 동시 변경</span></div>
+        <div class="pi">후킹·영상구조·CVR이 섞여 성공 원인 불명확<span class="ps">→ 반응키워드 확인 → 검증 → 확장 사이클 없음</span></div>
+        <div class="pi">검증 결과가 다음 기획에 반영되지 않음</div>
+      </div>
+      <div class="prob">
+        <div class="prob-n">04</div>
+        <div class="prob-t">성과 재현 불가</div>
+        <div class="pi">고성과 플로우 디벨롭 후 유의미한 효율에도 지속 생산 불가<span class="ps">→ 분석 단·제작 단 소통 부재, 콘텐츠 제작 가이드 미비</span></div>
+        <div class="pi">크리에이티브 구조의 정량화 미흡</div>
+        <div class="pi">킬러 소재 확보 후 확장 구조 없음<span class="ps">→ 베리에이션/디벨롭 규정 必 / 이미지 ↔ 영상 상호 확장 필요</span></div>
+      </div>
+    </div>
+    <div class="killquote">"성과가 없는 게 아니라, 성과를 재현하지 못하는 구조다"</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">02</div><div class="sec-ttl">현재 성과 현황 (콘텐츠팀)</div><div class="sec-ln"></div></div>
+    <div class="box-warn">🔄 현재 데이터 자동 수집 및 분류 업데이트 진행 중 — 작업 완료 후 좀 더 세밀한 데이터 및 KPI 설정 가능</div>
+    <div class="sku-grid">
+      <div class="sku-card"><div class="sku-hd y">목베개플러스</div><div class="sku-bd">
+        <div class="sr"><div class="sl">총 광고비</div><div class="sv">16.0M</div></div>
+        <div class="sr"><div class="sl">실제 CTR</div><div class="sv">1.01%</div></div>
+        <div class="sr"><div class="sl">GA ROAS</div><div class="sv">~93%</div></div>
+        <div class="sr"><div class="sl">빈도 (상위소재)</div><div class="sv">1.45</div></div>
+        <div class="sdiv"></div>
+        <div class="siss">상위 1개 소재 광고비 44% 집중<br>GA ROAS 93% → 소재 교체 시급</div>
+      </div></div>
+      <div class="sku-card"><div class="sku-hd b">발편한케어</div><div class="sku-bd">
+        <div class="sr"><div class="sl">총 광고비</div><div class="sv">55.9M</div></div>
+        <div class="sr"><div class="sl">실제 CTR</div><div class="sv">1.27%</div></div>
+        <div class="sr"><div class="sl">GA ROAS</div><div class="sv">~66%</div></div>
+        <div class="sr"><div class="sl">빈도 (상위소재)</div><div class="sv">1.34~1.90</div></div>
+        <div class="sdiv"></div>
+        <div class="siss">곽노은V1_B 빈도 1.90 누적<br>베리에이션 신규 제작 필요</div>
+      </div></div>
+      <div class="sku-card"><div class="sku-hd g">허리편한케어</div><div class="sku-bd">
+        <div class="sr"><div class="sl">총 광고비</div><div class="sv">17.3M</div></div>
+        <div class="sr"><div class="sl">실제 CTR</div><div class="sv">1.58%</div></div>
+        <div class="sr"><div class="sl">GA ROAS</div><div class="sv">~160%</div></div>
+        <div class="sr"><div class="sl">빈도 (상위소재)</div><div class="sv">1.41</div></div>
+        <div class="sdiv"></div>
+        <div class="siss">콘텐츠팀 중 GA ROAS 최고<br>최예슬V1_A 비효율 집행 중</div>
+      </div></div>
+    </div>
+    <div class="dn">* CTR·광고비·빈도: 전체 기간 기준 (25.12~26.03) | GA ROAS: 최근 3주 기준 (26.02.4주~26.03.3주) | 빈도: 광고비 상위 5개 소재 기준</div>
+  </div>
+</div>
+
+<!-- ② 해결 방향 -->
+<div class="page" id="page-direction">
+  <div class="hero">
+    <div><h1>해결 방향 &<br><em>단기 목표</em></h1><div class="hero-sub">데이터 기반 성과 재현 운영 루프 구축. AI 기반으로 누구나 데이터로 움직이는 팀으로 전환.</div></div>
+    <div class="chips"><div class="chip">콘텐츠 → 광고 → 데이터 → 콘텐츠</div></div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">01</div><div class="sec-ttl">핵심 전환 방향</div><div class="sec-ln"></div></div>
+    <div class="box-info">
+      <p>AI 기반으로 소재 기획·분석·디벨롭이 가능한 구조를 만든다</p>
+      <span>데이터 분석 능력이 없어도 누구나 데이터로 다음 행동을 결정하는 팀으로 전환</span>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="tbl">
+        <thead><tr><th style="width:38%;">기존</th><th style="width:8%;">&nbsp;</th><th>전환 방향</th></tr></thead>
+        <tbody>
+          <tr><td class="bef">감 기반 제작 + 레퍼런스 카피</td><td class="ar">→</td><td class="aft">데이터 기반으로 <strong>왜?</strong>를 도출</td></tr>
+          <tr><td class="bef">단발성 소재 제작</td><td class="ar">→</td><td class="aft">킬러 소재 구성 정립으로 킬콘 발굴 확률 상승</td></tr>
+          <tr><td class="bef">분리된 운영 구조</td><td class="ar">→</td><td class="aft">퍼포먼스팀과 데이터 공유 체계 강화</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">02</div><div class="sec-ttl">단기 목표 지표</div><div class="sec-ln"></div></div>
+    <div class="kpi-g">
+      <div class="kpi-c"><div class="kpi-h" style="background:var(--blue2);">소재 수량</div><div class="kpi-b">
+        <div class="kpi-bf">월 4건 (VI 기준)</div><div class="kpi-ar">↓</div>
+        <div class="kpi-af" style="color:var(--blue);">월 21건+</div>
+        <div class="kpi-nt">VI + 베리에이션 + 디벨롭 구조</div>
+      </div></div>
+      <div class="kpi-c"><div class="kpi-h" style="background:#1a6aa0;">CTR</div><div class="kpi-b">
+        <div class="kpi-bf">1.23% (전체)</div><div class="kpi-ar">↓</div>
+        <div class="kpi-af" style="color:#1a6aa0;">1.4%</div>
+        <div class="kpi-nt">후킹 구조 + 소구점 개선</div>
+      </div></div>
+      <div class="kpi-c"><div class="kpi-h" style="background:var(--green);">CVR</div><div class="kpi-b">
+        <div class="kpi-bf">~4%대</div><div class="kpi-ar">↓</div>
+        <div class="kpi-af" style="color:var(--green);">4%대 유지</div>
+        <div class="kpi-nt">영상 플로우 구조화<br><small style="font-size:11px;color:var(--text3);">* 현재 수치 부정확 가능 / 기준값 수립 예정</small></div>
+      </div></div>
+      <div class="kpi-c"><div class="kpi-h" style="background:var(--yellow);">빈도</div><div class="kpi-b">
+        <div class="kpi-bf">4.04 (전체)</div><div class="kpi-ar">↓</div>
+        <div class="kpi-af" style="color:var(--yellow);">1.5 이하</div>
+        <div class="kpi-nt">소재 리프레시 주기 단축</div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ 목표 체계 -->
+<div class="page" id="page-goal">
+  <div class="hero">
+    <div><h1>목표 체계도 &<br><em>SKU 킬콘 목표</em></h1><div class="hero-sub">라이프마케팅실 목표부터 개인 KPI까지 연결. SKU별 GA ROAS 목표 기준.</div></div>
+    <div class="chips"><div class="chip">GA ROAS 기준</div><div class="chip">킬콘 SKU 5개 목표</div></div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">01</div><div class="sec-ttl">목표 체계도</div><div class="sec-ln"></div></div>
+    <div class="gtree">
+      <div class="grow">
+        <div class="glabel" style="background:var(--navy);">라이프<br>마케팅실</div>
+        <div class="gcont">슬룸 매출 성장 &nbsp;|&nbsp; SKU별 ROAS / 광고비 목표 달성</div>
+      </div>
+      <div class="garrow">↓</div>
+      <div class="grow">
+        <div class="glabel" style="background:var(--blue);">마케팅2팀</div>
+        <div class="gcont"><strong>킬콘 SKU 5개 발굴</strong> &nbsp;|&nbsp; GA ROAS 220~250% &nbsp;|&nbsp; 월 광고비 300~500M+<br><span style="font-size:13px;color:var(--text3);">3개월 내 3개 확정 → 연내 5개 목표</span></div>
+      </div>
+      <div class="garrow">↓</div>
+      <div class="grow">
+        <div class="glabel" style="background:var(--blue2);">팀 공통<br>KPI</div>
+        <div class="gcont"><strong>소재 최소 21건 / 목표 31건+</strong><br>VI 6~8건 / 베리에이션 10건+ / 디벨롭 5건+</div>
+      </div>
+      <div class="garrow">↓</div>
+      <div class="grow">
+        <div class="glabel" style="background:#1a6aa0;">개인 KPI</div>
+        <div class="gcont"><strong>VI 6건(최소) 8건(목표)</strong> &nbsp;|&nbsp; 베리에이션 10건+ &nbsp;|&nbsp; 디벨롭 5건+<br>담당 SKU 성과 책임</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">02</div><div class="sec-ttl">SKU별 킬콘 목표 (GA ROAS 기준)</div><div class="sec-ln"></div></div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="tbl">
+        <thead><tr><th>SKU</th><th>월 광고비 목표</th><th>GA ROAS 목표</th><th>현재 GA ROAS</th><th>갭</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:700;color:var(--navy);">목베개플러스</td><td>500M+</td><td>250%</td><td>~93%</td><td><span class="badge b-red">▲ 157%p</span></td></tr>
+          <tr><td style="font-weight:700;color:var(--navy);">발편한케어</td><td>350M+</td><td>230%</td><td>~66%</td><td><span class="badge b-red">▲ 164%p</span></td></tr>
+          <tr><td style="font-weight:700;color:var(--navy);">허리편한케어</td><td>350M+</td><td>230%</td><td>~160%</td><td><span class="badge b-red">▲ 70%p</span></td></tr>
+          <tr><td style="font-weight:700;color:var(--navy);">목마사지베개V2</td><td>300M+</td><td>220%</td><td>-</td><td><span class="badge b-dim">-</span></td></tr>
+          <tr><td style="font-weight:700;color:var(--navy);">골반마사지기</td><td>300M+</td><td>220%</td><td>-</td><td><span class="badge b-dim">-</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dn">* 현재 GA ROAS는 콘텐츠팀 집행 캠페인 가중평균 기준 (25.12~26.03)</div>
+  </div>
+</div>
+
+<!-- ④ 3대 프레임워크 -->
+<div class="page" id="page-framework">
+  <div class="hero">
+    <div><h1>3대 데이터<br><em>프레임워크</em></h1><div class="hero-sub">VOC · 타사 레퍼런스 · 자사 성과 분석 — 3개를 하나의 AI 콘텐츠 기획 에이전트로 통합.</div></div>
+    <div class="chips"><div class="chip">단계적 도입</div><div class="chip">3개월 후 통합</div></div>
+  </div>
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">01</div><div class="sec-ttl">시스템 현황</div><div class="sec-ln"></div></div>
+    <div class="fw-g">
+      <div class="fw-c">
+        <div class="fw-h"><div class="fw-n">01</div><div class="fw-t">VOC 분석</div><div class="fw-s">고객 언어 → 광고 언어</div></div>
+        <div class="fw-bd">
+          <span class="fw-tag" style="background:#1a6a38;color:#fff;">초안 제작 완료</span>
+          <ul class="fw-desc">
+            <li>리뷰 50,497건 분석 완료</li>
+            <li>구매 이유 / 불만 / 훅 키워드 추출</li>
+            <li>제품별 소구 포인트 자동 도출</li>
+            <li>대시보드 형태로 운영 중</li>
+          </ul>
+          <a href="http://localhost:3000" target="_blank" class="fw-link">📊 인사이트 대시보드 열기 →</a>
+        </div>
+      </div>
+      <div class="fw-c">
+        <div class="fw-h"><div class="fw-n">02</div><div class="fw-t">타사 레퍼런스 분석</div><div class="fw-s">성공 구조 → 우리 방식으로</div></div>
+        <div class="fw-bd">
+          <span class="fw-tag" style="background:#1a5a80;color:#fff;">제작 중 / 설계 완료</span>
+          <ul class="fw-desc">
+            <li>Meta / Google / YouTube 광고 수집</li>
+            <li>훅유형·포맷·CTA 패턴화</li>
+            <li>슬룸 USP 반영 기획안 자동 생성</li>
+            <li>12개 경쟁 브랜드 수집 중</li>
+          </ul>
+          <a href="http://localhost:3002" target="_blank" class="fw-link">🔗 레퍼런스 대시보드 예시 (제작중) →</a>
+        </div>
+      </div>
+      <div class="fw-c">
+        <div class="fw-h"><div class="fw-n">03</div><div class="fw-t">자사 성과 디벨롭</div><div class="fw-s">잘된 소재 → 반복 확장</div></div>
+        <div class="fw-bd">
+          <span class="fw-tag" style="background:#8a5a00;color:#fff;">권한 요청 중</span>
+          <ul class="fw-desc">
+            <li>CTR / ROAS 기반 성과 소재 분석</li>
+            <li>훅·플로우·카피 디벨롭 포인트 도출</li>
+            <li>SKU별 확장 기획안 제시</li>
+            <li>내부 데이터 API 연동 후 가동 예정</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fw-ai">🎯 3개월 후, 세 시스템을 통합한 'AI 콘텐츠 기획 에이전트'로 운영 — 매주 소재 기획안 자동 출력</div>
+  </div>
+</div>
+
+<!-- ⑤ CTR/CVR -->
+<div class="page" id="page-ctrcvr">
+  <div class="hero">
+    <div><h1>CTR / CVR<br><em>개선 구조</em></h1><div class="hero-sub">유입 확보 + CPC 안정화 + 설득 구조 강화. 가설 → 액션 → 검증 사이클 반복.</div></div>
+    <div class="chips"><div class="chip">바디 기준</div><div class="chip">소재 관점</div></div>
+  </div>
+  <div class="sec">
+    <div class="imp">CTR은 유입의 양, 지속 시청률은 유입의 질을 판단하는 지표<br>둘 다 잡기는 어려우나 잡을 수 있도록 방향성 설계 — 가설 → 액션 → 검증 → 가설 사이클 지속 순환</div>
+    <div class="ctr-g">
+      <div class="ctr-c">
+        <div class="ctr-hd" style="background:var(--blue);">CTR 개선 | 유입 확보 + CPC 안정화</div>
+        <div class="ctr-bd">
+          <div class="slbl bl">① 모수 확보 — CTR 높여 유입량 확보 → CPC 안정화</div>
+          <ul class="sitems">
+            <li>VOC 기반 후킹 키워드 도출</li>
+            <li>레퍼런스 기반 훅 유형 테스트 (pain / benefit / question / shock)</li>
+            <li>변수 1개 분리 A/B 테스트</li>
+          </ul>
+          <div class="slbl bl">② 낚시성 소재 개선 — 편집법·기반 살리되 소구점 교체</div>
+          <ul class="sitems">
+            <li>편집 구조·영상 기반은 유지</li>
+            <li>VOC 기반 고객 소구점으로 디벨롭 → 설득형 전환</li>
+            <li>CTR↑ + 시청률↑ = 진짜 고효율 소재</li>
+          </ul>
+          <div class="mbar" style="background:var(--navy);">측정: 고유 CTR + 3초·10초 지속 시청률</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:10px;">CTR 개선 → CPC 하락 → 같은 예산으로 더 많은 유입 확보</div>
+        </div>
+      </div>
+      <div class="ctr-c">
+        <div class="ctr-hd" style="background:var(--blue2);">CVR 개선 | 설득 → 전환 (바디 기준)</div>
+        <div class="ctr-bd">
+          <div class="slbl gr">영상 유지율 = CVR 선행 지표</div>
+          <ul class="sitems">
+            <li>유지율 낮으면 설득 구조 자체가 작동 안함</li>
+            <li>유지율 = 설득이 전달됐냐 / CVR = 구매로 연결됐냐</li>
+          </ul>
+          <div class="slbl gr">영상 플로우 구조화 (정보전달형 릴스 예시)</div>
+          <div class="flow">페인포인트 자극(공감)<br>▸ 해결책 제시 · USP 노출  //  B/A 1회<br>▸ 신뢰성 (리뷰형 / 전문가형 / 페르소나 강조)<br>▸ CTA</div>
+          <div class="slbl gr">우리만의 성공 공식을 찾아가는 것이 핵심</div>
+          <ul class="sitems"><li><strong>빠른 A/B 테스트 + 데이터 기반 가설 → 검증 반복</strong></li></ul>
+          <div class="mbar" style="background:var(--navy);">측정: CVR + 영상 구간별 유지율</div>
+        </div>
+      </div>
+    </div>
+    <div class="ins-bar">
+      <a href="슬룸_킬러콘텐츠_인사이트.html" target="_blank">
+        📂 즉시 활용 가능 | 25년 킬러콘텐츠 인사이트 — 후킹 워딩·매체 공식·플로우 구조 정리 →
+      </a>
+      <span class="ins-sub">(현재는 데이터 X, 기존 성과 소재 분석 내용 기준) 자동화 수집 후 지속 업데이트 → 팀 공용 크리에이티브 교과서로 발전 예정</span>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ 팀 운영 -->
+<div class="page" id="page-team">
+  <div class="hero">
+    <div><h1>팀원 R&amp;R &amp;<br><em>운영 방안</em></h1><div class="hero-sub">소재 단위 운영. 데이터로 평가하고 다음 액션을 결정하는 구조.</div></div>
+    <div class="chips"><div class="chip">4인 팀</div><div class="chip">소재 단위 운영</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">01</div><div class="sec-ttl">팀 KPI</div><div class="sec-ln"></div></div>
+    <div class="kpi-sec">
+      <div class="kpi-sec-t">개인별 월간 소재 KPI (최소 기준)</div>
+      <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">정량</div>
+      <div class="kpi-tags" style="margin-bottom:16px;">
+        <div class="kpi-tag"><strong>VI</strong> &nbsp; 최소 6건 / 목표 8건</div>
+        <div class="kpi-tag"><strong>베리에이션</strong> &nbsp; 10건+</div>
+        <div class="kpi-tag"><strong>디벨롭</strong> &nbsp; 5건+</div>
+        <div class="kpi-tag"><strong>합계</strong> &nbsp; 최소 21건 / 목표 31건+</div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--text3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;">정성</div>
+      <div class="kpi-tags">
+        <div class="kpi-tag" style="background:#fff3e0;border-color:#f0c060;color:#7a4e00;"><strong>ROAS</strong> &nbsp; SKU별 GA ROAS 목표 달성</div>
+        <div class="kpi-tag" style="background:#fff3e0;border-color:#f0c060;color:#7a4e00;"><strong>광고비</strong> &nbsp; 담당 SKU 월 광고비 목표 달성</div>
+        <div class="kpi-tag" style="background:#fff3e0;border-color:#f0c060;color:#7a4e00;"><strong>CTR</strong> &nbsp; 전체 1.4% 달성 기여</div>
+        <div class="kpi-tag" style="background:#fff3e0;border-color:#f0c060;color:#7a4e00;"><strong>빈도 관리</strong> &nbsp; 담당 SKU 빈도 1.5 이하 유지</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">02</div><div class="sec-ttl">팀원 R&amp;R</div><div class="sec-ln"></div></div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="mtbl">
+        <thead><tr><th>팀원</th><th>강점</th><th>주 역할</th><th>담당 SKU</th><th>성장 방향</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="mname">박연</div><div class="myr">5년차</div></td>
+            <td>편집 디테일 / 열의</td>
+            <td>VI 제작 + 디벨롭</td>
+            <td><span class="sku-tag">가안</span></td>
+            <td class="grow-txt">데이터 기반 소재 기획 역량 개발<br>AI 툴 활용 편집 효율화</td>
+          </tr>
+          <tr>
+            <td><div class="mname">김진호</div><div class="myr">4년차</div></td>
+            <td>편집 속도 / 수용 자세</td>
+            <td>VI + 디벨롭</td>
+            <td><span class="sku-tag">가안</span></td>
+            <td class="grow-txt">마케팅 관점 기획 역량 확장<br>성과 기반 디벨롭 구조 이해</td>
+          </tr>
+          <tr>
+            <td><div class="mname">황은인</div><div class="myr">3년차</div></td>
+            <td>후킹 / 어그로성 편집</td>
+            <td>VI 제작 + 베리에이션</td>
+            <td><span class="sku-tag">가안</span></td>
+            <td class="grow-txt">후킹 → 설득 전환 구조 강화<br>데이터 기반 소재 평가 역량 개발</td>
+          </tr>
+          <tr>
+            <td><div class="mname">배가영</div><div class="myr">2년차</div></td>
+            <td>기획 / 아이디어</td>
+            <td>VI + 기획 + 베리에이션</td>
+            <td><span class="sku-tag">가안</span></td>
+            <td class="grow-txt">데이터 기반 기획 역량 고도화<br>성과 연결 소재 기획 사이클 확립</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-hd"><div class="sec-num">03</div><div class="sec-ttl">팀 운영 방안</div><div class="sec-ln"></div></div>
+    <div class="op-bar">모든 회의는 '소재 단위'로 진행 — 인상이 아닌 데이터로 소재를 평가하고 다음 액션을 결정한다</div>
+    <div class="mtg-g">
+      <div class="mtg" style="border-left-color:var(--blue);">
+        <div class="mtg-c" style="color:var(--blue);">매주 월</div>
+        <div class="mtg-t">주간 성과 리뷰</div>
+        <div class="mtg-d">CTR / ROAS / 소재 현황 공유<br>지표 기반 다음 주 방향 확정</div>
+        <div class="mtg-w">전체</div>
+      </div>
+      <div class="mtg" style="border-left-color:var(--blue2);">
+        <div class="mtg-c" style="color:var(--blue2);">매주 수</div>
+        <div class="mtg-t">레퍼런스 리뷰 + 아이데이션</div>
+        <div class="mtg-d">타사 레퍼런스 + 기획안 공유<br>훅 유형별 테스트 아이디어 논의</div>
+        <div class="mtg-w">전체</div>
+      </div>
+      <div class="mtg" style="border-left-color:#1a6aa0;">
+        <div class="mtg-c" style="color:#1a6aa0;">격주 금</div>
+        <div class="mtg-t">소재 디벨롭 세션</div>
+        <div class="mtg-d">성과 소재 분석 + 디벨롭 포인트 도출<br>다음 테스트 방향 확정</div>
+        <div class="mtg-w">팀 + 퍼포먼스팀</div>
+      </div>
+      <div class="mtg" style="border-left-color:var(--green);">
+        <div class="mtg-c" style="color:var(--green);">격월 1회</div>
+        <div class="mtg-t">1:1 면담</div>
+        <div class="mtg-d">KPI 점검 / 역량 피드백<br>성장 방향 논의</div>
+        <div class="mtg-w">팀장 + 개인</div>
+      </div>
+      <div class="mtg" style="border-left-color:var(--yellow);">
+        <div class="mtg-c" style="color:var(--yellow);">월 1회</div>
+        <div class="mtg-t">월간 성과 리뷰</div>
+        <div class="mtg-d">월 KPI 달성 여부 점검<br>다음 달 목표 및 우선순위 확정</div>
+        <div class="mtg-w">전체</div>
+      </div>
+    </div>
+    <div class="box-note">
+      <strong>운영 원칙</strong>
+      <ul style="margin-top:8px;">
+        <li>현재 회의록 작성 미흡 — 팀 공용 노트북 지급 필요</li>
+        <li>각 회의 간 회의록 작성 및 투두리스트·데드라인 명확히 명시하여 업무 진행 必</li>
+        <li>아이데이션 회의 제외 <strong>30분 이내 회의 종료 원칙</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ⑦ 로드맵 -->
+<div class="page" id="page-roadmap">
+  <div class="hero">
+    <div><h1>3개월<br><em>실행 로드맵</em></h1><div class="hero-sub">1개월: 속도. 2개월: 패턴. 3개월: 킬러 구성 확정 + AI 에이전트.</div></div>
+    <div class="chips"><div class="chip">3개월 온보딩</div></div>
+  </div>
+  <div class="sec">
+    <div class="rm-g">
+      <div class="rm-c">
+        <div class="rm-h" style="background:var(--blue2);"><div class="rm-p">1개월차</div><div class="rm-t">진단 + 구조 구축</div></div>
+        <div class="rm-bd">
+          <div class="ri hl"><div class="a">▸</div><div>소재 생산량 2배 + A/B 테스트 구조 개선</div></div>
+          <div class="ri it"><div class="a">▸</div><div>초기 1개월은 완성도가 아닌 테스트 속도를 높이는 단계</div></div>
+          <div class="ri"><div class="a">▸</div><div>VOC 분석 즉시 적용</div></div>
+          <div class="ri"><div class="a">▸</div><div>CTR 개선 — 후킹 테스트 구조 정착</div></div>
+          <div class="ri"><div class="a">▸</div><div>3월: 디벨롭+베리에이션 / 4월: 신규 촬영</div></div>
+        </div>
+      </div>
+      <div class="rm-c">
+        <div class="rm-h" style="background:#1a6aa0;"><div class="rm-p">2개월차</div><div class="rm-t">테스트 + 패턴 도출</div></div>
+        <div class="rm-bd">
+          <div class="ri"><div class="a">▸</div><div>자사 성과 소재 분석 + 타사 레퍼런스 분석 도입</div></div>
+          <div class="ri"><div class="a">▸</div><div>3 프레임워크 연동 본격화</div></div>
+          <div class="ri"><div class="a">▸</div><div>CVR 개선 — 영상 플로우 구조화</div></div>
+          <div class="ri"><div class="a">▸</div><div>CTR / CVR 개선 데이터 축적</div></div>
+          <div class="ri hl"><div class="a">▸</div><div>소재 수량 목표 달성 (1인 31건+)</div></div>
+        </div>
+      </div>
+      <div class="rm-c">
+        <div class="rm-h" style="background:var(--green);"><div class="rm-p">3개월차</div><div class="rm-t">킬러 구성 확정 + AI 에이전트</div></div>
+        <div class="rm-bd">
+          <div class="ri hl"><div class="a">▸</div><div>킬러 구성 확정 (영상 기본 구성)</div></div>
+          <div class="ri"><div class="a">▸</div><div>킬콘 SKU 3개 이상 확정</div></div>
+          <div class="ri"><div class="a">▸</div><div>통합 AI 콘텐츠 기획 에이전트 생성</div></div>
+          <div class="ri"><div class="a">▸</div><div>주간 소재 기획안 자동 출력 구조</div></div>
+          <div class="ri"><div class="a">▸</div><div>성과 재현 가능한 팀 체질 완성</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="fq">"좋은 콘텐츠를 만드는 팀이 아니라, 성과를 재현하는 팀으로 전환한다"</div>
+  </div>
+</div>
+
+<!-- ⑧ 개인 과업 -->
+<div class="page" id="page-task">
+  <div class="hero">
+    <div><h1>추가<br><em>개인 과업</em></h1><div class="hero-sub">퍼포먼스 자동화 + 크리에이티브 자동화 — 팀 운영 외 개인 기여 범위.</div></div>
+    <div class="chips"><div class="chip">퍼포먼스팀 요청 시</div><div class="chip">팀 생산성 직결</div></div>
+  </div>
+  <div class="sec">
+    <div class="tsk-g">
+      <div class="tsk-c">
+        <div class="tsk-hd" style="background:var(--blue2);"><div class="tsk-t">퍼포먼스 자동화</div><div class="tsk-s">퍼포먼스팀 요청 시 진행</div></div>
+        <div class="tsk-bd">
+          <div class="ti"><div class="a">▸</div><div>Meta / Google / 카카오 / 네이버 광고 데이터 수집·분석 자동화</div></div>
+          <div class="ti"><div class="a">▸</div><div>GA 기반 퍼널 분석 및 유입 구조 개선 제안</div></div>
+          <div class="ti"><div class="a">▸</div><div>상세페이지 고객 여정 데이터 분석</div></div>
+          <div class="ti"><div class="a">▸</div><div>소재별 CTR / ROAS 자동 리포팅</div></div>
+          <div class="ti"><div class="a">▸</div><div>성과 이상 감지 알림 (급변 소재 자동 탐지)</div></div>
+          <div class="ti"><div class="a">▸</div><div>한 페이지에서 광고 소재·금액 on/off 관리 기능</div></div>
+        </div>
+      </div>
+      <div class="tsk-c">
+        <div class="tsk-hd" style="background:var(--green);"><div class="tsk-t">크리에이티브 자동화</div><div class="tsk-s">팀 생산성 직결</div></div>
+        <div class="tsk-bd">
+          <div class="ti"><div class="a">▸</div><div>생성형 AI (이미지·영상) 교육 세션 진행</div></div>
+          <div class="ti"><div class="a">▸</div><div>이미지 소재 자동 제작 솔루션 도입</div></div>
+          <div class="ti"><div class="a">▸</div><div>VOC → 소재 기획안 자동 생성 파이프라인</div></div>
+          <div class="ti"><div class="a">▸</div><div>A/B 테스트 결과 자동 분석 → 디벨롭 포인트 제안</div></div>
+          <div class="ti"><div class="a">▸</div><div>소재 성과 패턴 자동 리포트 생성</div></div>
+          <div class="ti"><div class="a">▸</div><div>카드뉴스·이미지 소재 무한 생성 후 자동 테스트 루틴</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dn" style="margin-top:12px;">* 퍼포먼스 자동화는 퍼포먼스팀 요청 시 우선 진행 / 크리에이티브 자동화는 팀 역량 강화 병행 진행</div>
+  </div>
+</div>
+
+</div>
+<script>
+function showPage(name,tabEl){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  tabEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function downloadHTML(){
+  const html=document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='마케팅2팀_운영안.html';a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
